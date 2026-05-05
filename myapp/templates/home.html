@@ -1,0 +1,389 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope India</title>
+
+    <!-- Icon -->
+    <link rel="icon" href="{% static 'Images/title logo.png' %}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static '/css/style.css' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Viga&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<!-- NAVBAR -->
+<div class="main"  style="background-image: url('{% static 'Images/scopeindia-bkg.png' %}');">
+
+    <div class="logo">
+        <img src="{% static 'Images/scopeindia-logo.webp' %}" alt="Scope India">
+    </div>
+
+    <div class="right-section">
+
+        <img class="rating" src="{% static 'Images/google-rating-scope-india.webp' %}" alt="Google Rating">
+
+        <ul class="menu">
+            <li><a href="{% url "home" %}" class ="active">HERO</a></li>
+            <li><a href="{% url 'course'%}">COURSES</a></li>
+            <li><a href="{% url "registration" %}" class= "registration">REGISTRATION</a></li>
+            <li><a href="{% url "about" %}">ABOUT US</a></li>
+            <li><a href="{% url "contact" %}">CONTACT US</a></li>
+            <li><a href="{% url "login" %}" class="login">LOGIN</a></li>
+        </ul>
+
+    </div>
+
+</div>
+
+<div class="line"></div>
+<div class="viga-regular">Your career partner!</div> 
+
+
+<div class="line1"></div>
+<div class="heading">Center for Software, Networking, & Cloud Education</div>
+<div class="sub_heading">One of India's best Training destinations for Software, Networking, DevOps and Cloud Computing courses with 18 years of Industrial experience. Over 1,000 students find their dream careers each year, and we have assisted more than 15,000 students so far.</div>
+<div class="line2"></div>
+<div class="collab">Get Globally Certified from SCOPE INDIA</div> 
+
+
+<!-- COMPANY LOGOS -->
+<section>
+
+<img src="{% static 'Images/microsoft.png' %}" class="microsoft" alt="">
+<img src="{% static 'Images/ibm.png' %}" class="ibm" alt="">
+<img src="{% static 'Images/google.png' %}" class="google" alt="">
+<img src="{% static 'Images/amazon.png' %}" class="amazon" alt="">
+<img src="{% static 'Images/redhat.png' %}" class="redhat" alt="">
+<img src="{% static 'Images/istqb.png' %}" class="istqb" alt="">
+<img src="{% static 'Images/cisco.png' %}" class="cisco" alt="">
+<img src="{% static 'Images/github.png' %}" class="github" alt="">
+
+</section>
+
+
+<!-- CAREER SECTION -->
+<section class="career">
+  <div class="career-container">
+    <div class="career-left">
+      <h2>Dreaming about a career in IT</h2>
+      <p class="sub">
+        Spearheaded by the working professionals of Suffix E Solutions in flexible learning mode, we provide quality training with 100% placement support.
+      </p>
+
+      <h4>We provide comprehensive courses in:</h4>
+
+      <div class="list-grid">
+        <ul>
+          <li> <span>✔</span> Software Programming</li>
+          <li> <span>✔</span> Data Science & AI</li>
+          <li> <span>✔</span> Data Analytics</li>
+          <li> <span>✔</span> Cloud Computing</li>
+          <li> <span>✔</span> Mobile App Development</li>
+        </ul>
+        <ul>
+          <li> <span>✔</span> DevOps</li>
+          <li> <span>✔</span> Software Testing</li>
+          <li> <span>✔</span> Server Administration</li>
+          <li> <span>✔</span> Networking</li>
+          <li> <span>✔</span> Digital Marketing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="career-right">
+      <div class="classes">
+        <h3 class="classcolor">Classes</h3>
+        <p>Learn Anywhere, Anytime - Online & in-Person Classes Available!</p>
+      </div>
+
+      <div class="classes">
+        <h3 class="classcolor">Placement</h3>
+        <p>Guaranteed Success -100% Placement Support</p>
+      </div>
+
+      <div class="classes">
+        <h3 class="classcolor">Training</h3>
+        <p>Training by Working Professionals of Suffix E Solutions</p>
+      </div>
+
+      <div class="classes">
+        <h3 class="classcolor">Internship</h3>
+        <p>OJT (On the Job Training) under Suffix E Solutions after course completion with experience certificate</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- <div class="image"></div> -->
+
+<div class="placed">Placement Highlights</div>
+
+  <div class="placement">
+    
+    <div class="card1">
+      <h2 class="number">100%</h2>
+      <p class="text">Placement Assistance</p>
+    </div>
+
+    <div class="card1">
+      <h2 class="number">1000+</h2>
+      <p class="text">Students are Getting Placed Every Year</p>
+    </div>
+
+    <div class="card1">
+      <h2 class="number">500+</h2>
+      <p class="text">Partner Companies</p>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="ai">Match the Pace of Artificial Intelligence</div>
+    <div class="study">Study AI From SCOPE INDIA</div>
+
+  <div class="main_div">
+
+    <!-- LEFT -->
+   <div class="image_content">
+  <a href="data-science-ai-course.html" class="img_link">
+    
+   <img class="robot" src="{% static 'Images/robo-scope-site.webp' %}" alt="robot">
+
+<img class="banner" src="{% static 'Images/data-science-ai-course-scopeindia (1).webp' %}" alt="banner">
+  </a>
+</div>
+
+    <!-- RIGHT -->
+    <div class="road_map">
+      <ul>
+        <li><span>✔</span> Python 3.12</li>
+        <li><span>✔</span> Pandas</li>
+        <li><span>✔</span> Matplotlib & Seaborn</li>
+          <li><span>✔</span> Excel & Power BI</li>
+          <li><span>✔</span> Machine Learning</li>
+          <li><span>✔</span> English Training</li>
+        <li><span>✔</span> SQL</li>
+        <li><span>✔</span> NumPy</li>
+        <li><span>✔</span> Tableau</li>
+        <li><span>✔</span> Django & REST</li>
+        <li><span>✔</span> Deep Learning & AI</li>
+        <li><span>✔</span> Live Projects</li>
+      </ul>
+    </div>
+  </div>
+  <p class="para">Harness the capabilities of machine learning, deep learning, natural language processing and uncover hidden patterns, optimize processes, and drive smarter decision-making.</p>
+</div>
+
+<div class="developer">
+
+  <h1 class="title">Become a Full Stack Developer</h1>
+
+  <div class="dev-container">
+
+    <!-- LEFT CARD -->
+    <div class="card">
+      <h3>Your pathway includes</h3>
+
+      <ul>
+        <li>
+          <span>1</span>
+          <div>
+            <h4>Foundation</h4>
+            <p>Programming Fundamentals, SQL</p>
+          </div>
+
+        </li>
+
+        <li>
+          <span>2</span>
+          <div>
+            <h4>Front End</h4>
+            <p>HTML, CSS, JavaScript, jQuery, Bootstrap, React JS</p>
+          </div>
+        </li>
+
+        <li>
+          <span>3</span>
+          <div>
+            <h4>Back End</h4>
+            <p>Python / Java / ASP.NET / PHP / JavaScript</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  
+    <!-- RIGHT IMAGE -->
+   <div class="dev-image">
+  <img src="{% static 'Images/full-stack-course-scopeindia.webp' %}" alt="">
+  </div>
+    </div>
+</div>
+
+
+ <section class="testing">
+    <h2><span>No Coding</span>  Prowess? <span>Not a Problem</span></h2>
+    <div class="testparent">
+        <div class="testimg">
+            <a href=""><img src='{% static "Images/software-testing-course-scopeindia.webp" %}' alt=""></a>
+        </div>
+    <div class="testcousre">
+        <div class="testtag" style="font-size: 30px;">Software Testing is the Gateway to Your IT Career</div>
+        <div class="testitem">
+            <div><i class="fa-solid fa-check" style="color: gold;"></i> Manual Testing</div>
+             <div><i class="fa-solid fa-check" style="color: gold;"></i>    Automation Testing</div>
+             <div><i class="fa-solid fa-check"style="color: gold;"></i> Practical Sessions</div>
+              <div><i class="fa-solid fa-check" style="color: gold;"></i>   Theoretical Sessions</div>
+               <div><i class="fa-solid fa-check" style="color: gold;"></i>  Flexible Schedules</div>
+               <div><i class="fa-solid fa-check" style="color: gold;"></i>  On Job Training</div>
+        </div>
+    </div>
+    </div>
+    <h2>Start your tech journey today with <span>SCOPE INDIA</span>  and make your mark in the IT industry!</h2>
+</section>
+<section class="devops">
+
+<h2>Career with DevOps</h2>
+
+<div class="devparent">
+
+<div class="course">
+
+<h3>Master DevOps From SCOPE INDIA</h3>
+
+<div class="courselist">
+
+<ul>
+<li><i class="fa-solid fa-check" style="color: gold;"></i> Build Applications</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i> Automate Workflows</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i> Popular Tools</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>  Cloud Management</li>
+</ul>
+
+<ul>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>
+    Deploy Applications</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Hands-On Experience</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Cloud Infrastructure</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Deployment Strategies</li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="dveimage">
+<img src={% static "Images/devops-course-scope-india.webp" %} >
+</div>
+
+</div>
+</section>
+ <section class="powerbi">
+    <h2>Match the Pace of Business Intelligence</h2>
+
+    <div class="daparent">
+
+        <div class="biimage">
+            <img src={% static "Images/power-bi-course-scopeindia.webp" %} alt="">
+        </div>
+
+        <div class="coursebi">
+            <div class="biband">Study Power BI From SCOPE INDIA</div>
+
+            <ul>
+                <li><i class="fa-solid fa-check" style="color: gold;"></i>Transform Raw Data</li>
+                <li><i class="fa-solid fa-check" style="color: gold;"></i>Hands-on Training</li>
+                <li><i class="fa-solid fa-check" style="color: gold;"></i>Flexible Schedules</li>
+                <li><i class="fa-solid fa-check" style="color: gold;"></i>Interactive Dashboards</li>
+                <li><i class="fa-solid fa-check" style="color: gold;"></i>Real-World Scenarios</li>
+                <li><i class="fa-solid fa-check" style="color: gold;"></i>On Job Training</li>
+            </ul>
+
+        </div>
+
+    </div>
+</section>
+<section id="section_mission_vision">
+<div class="parent">
+<h2>Our Mission & Vision</h2>
+<div class="main_div">
+<!-- LEFT BOX -->
+<div class="left_content">
+<div class="content">
+<div class="svg_div" style="background-color:hsl(49, 100%, 50%)">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M13 10V3L4 14h7v7l9-11h-7z"/>
+</svg>
+</div>
+<h4>Our Mission</h4>
+<p>
+<span>SCOPE INDIA</span>  seeks to close the knowledge gap between education and employment by offering interactive, industry-focused IT training led by proficient working professionals and aligned with the latest trends and technologies. Our objective is to provide people with the technical expertise and confidence they need to build fulfilling careers.
+</p>
+<ul>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Industry-aligned curriculum</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Practical skill development</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Career-focused training</li>
+</ul>
+</div>
+</div>
+<!-- RIGHT BOX -->
+<div class="right_content">
+<div class="content">
+<div class="svg_div" style="background-color:hsl(49, 100%, 50%)">
+<svg fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round"
+d="M17 20h5v-2a3 3 0 00-5.356-1.857
+M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857
+M7 20H2v-2a3 3 0 015.356-1.857
+M7 20v-2c0-.656.126-1.283.356-1.857
+m0 0a5.002 5.002 0 019.288 0
+M15 7a3 3 0 11-6 0
+3 3 0 016 0z"/>
+</svg>
+</div>
+<div class="new">
+<h4>Our Vision</h4>
+<p>
+We aspire to become the most respected and forward-thinking training organization in India and beyond by shaping the future of IT education via innovation, integrity, and strong industry ties. We intend to expand globally.
+</p>
+<ul>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Global recognition</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Innovation leadership</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Technology excellence</li>
+</ul>
+</div>
+</div>
+</div>
+</section><footer id="footerindex">
+    <p>We are located at Technopark&nbsp;TVM | Thampanoor&nbsp;TVM | Kochi,&nbsp;Kerala | Nagercoil,&nbsp;Tamil&nbsp;Nadu</p>
+			<p><a href="tel:+919745936073" title="Call SCOPE INDIA Technopark, Trivandrum, Kerala 09745936073">9745936073&nbsp;(TPK)</a>
+				<a href="tel:+919745936073" title="Call SCOPE INDIA Trivandrum, Kerala 09745936073">9745936073&nbsp;(TVM)</a>
+				<a href="tel:+917592939481" title="Call SCOPE INDIA Kochi, Kerala 07592939481">7592939481&nbsp;(EKM)</a>
+				<a href="tel:+918075536185" title="Call SCOPE INDIA Nagercoil, Kerala 08075536185">8075536185&nbsp;(NGL)</a>
+				<a href="mailto:info@scopeindia.org?subject=I want to know more about courses" title="Email SCOPE INDIA">info@scopeindia.org</a>
+			</p>
+			<p class="footer_line">
+                All Rights Reserved 
+                <a href="https://www.suffixesolutions.com/" title="Suffix E Solutions, a trusted IT Partner, the parent company of SCOPE INDIA" target="_blank">
+                    SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED
+                </a>
+                &copy;&nbsp;2007-2025
+                <span>|</span>
+                <a href="privacy-policy.html" title="SCOPE INDIA Privacy Policy">
+                    Privacy Policy
+                </a>
+				<span>|</span>
+                <a href="blog.html" title="SCOPE INDIA Privacy Policy">
+                    Blog
+                </a>
+            </p>
+</footer>
+
+</body>
+</html>
