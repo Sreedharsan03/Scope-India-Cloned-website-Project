@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Failed</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#04145f,#0a2472,#12389e);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            overflow:hidden;
+        }
+
+        /* MAIN BOX */
+        .box{
+            background:white;
+            width:500px;
+            padding:50px 40px;
+            border-radius:25px;
+            text-align:center;
+            box-shadow:0 15px 40px rgba(0,0,0,0.3);
+            animation:fadeIn 1s ease;
+            position:relative;
+        }
+
+        /* FAIL ICON */
+        .icon{
+            width:100px;
+            height:100px;
+            background:#ffebeb;
+            border-radius:50%;
+            margin:0 auto 20px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            border:5px solid red;
+            animation:shake 0.8s ease;
+        }
+
+        .icon span{
+            font-size:55px;
+            color:red;
+            font-weight:bold;
+        }
+
+        h1{
+            color:red;
+            font-size:40px;
+            margin-bottom:15px;
+        }
+
+        p{
+            font-size:20px;
+            color:#555;
+            line-height:1.7;
+            margin-bottom:25px;
+        }
+
+        /* BUTTON */
+        a{
+            display:inline-block;
+            background:linear-gradient(to right,#ff0000,#cc0000);
+            color:white;
+            text-decoration:none;
+            padding:14px 35px;
+            border-radius:50px;
+            font-size:20px;
+            font-weight:bold;
+            transition:0.4s;
+            box-shadow:0 5px 15px rgba(255,0,0,0.4);
+        }
+
+        a:hover{
+            transform:translateY(-5px);
+            background:linear-gradient(to right,#cc0000,#ff0000);
+            box-shadow:0 10px 20px rgba(255,0,0,0.6);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes shake{
+            0%{transform:translateX(0);}
+            25%{transform:translateX(-10px);}
+            50%{transform:translateX(10px);}
+            75%{transform:translateX(-10px);}
+            100%{transform:translateX(0);}
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <div class="icon">
+            <span>✖</span>
+        </div>
+
+        <h1>Registration Failed</h1>
+
+        <p>
+            This email is already registered.<br>
+            Please try another email to complete your registration.
+        </p>
+
+        <a href="{% url 'registration' %}">
+            Try Again
+        </a>
+
+    </div>
+
+</body>
+</html>

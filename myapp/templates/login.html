@@ -1,100 +1,301 @@
-{% extends "base.html" %}
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Data Science, AI, Software, Networking, DevOps &amp; Cloud Courses</title>
 
-{% block title %}
-Login
-{% endblock %}
+    <!-- Icon -->
+    <link rel="icon" href="{% static 'Images/title logo.png' %}">
 
-<!-- 🔥 REMOVE banner for login -->
-{% block banner %}{% endblock %}
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static '/css/style.css' %}">
 
-{% block content %}
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Viga&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+ 	  <!-- Social Media -->
+ <div class="social-sidebar">
+
+    <a href="https://g.page/r/CXbW6SZGeJPfEAE">
+        <img src="{% static 'Images/gallery-scope-india.webp' %}" alt="location" title="Watch SCOPE INDIA through photos and videos!">
+    </a>
+
+    <a href="https://www.instagram.com/scopeindia/">
+        <img src="{% static 'Images/instagram-scope-india.png' %}" alt="instagram" title="Follow SCOPE INDIA for Instagram!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/callnow-scope-india.webp' %}" alt="call" title="Call SCOPE INDIA in just a Click!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/whatsapp-scope-india.webp' %}" alt="whatsapp" title="Talk to our student care team on Whatsapp!">
+    </a>
+
+</div>
+
+<!-- NAVBAR -->
+<div class="main"  style="background-image: url('{% static 'Images/scopeindia-bkg.png' %}');">
+
+    <div class="logo">
+        <img src="{% static 'Images/scopeindia-logo.webp' %}" alt="Scope India">
+    </div>
+
+    <div class="right-section">
+
+        <img class="rating" src="{% static 'Images/google-rating-scope-india.webp' %}" alt="Google Rating">
+
+        <ul class="menu">
+            <li><a href="{% url "home" %}" class ="active">HOME</a></li>
+            <li><a href="{% url 'course'%}">COURSES</a></li>
+            <li><a href="{% url "registration" %}" class= "registration">REGISTRATION</a></li>
+            <li><a href="{% url "about" %}">ABOUT US</a></li>
+            <li><a href="{% url "contact" %}">CONTACT US</a></li>
+            <li><a href="{% url "login" %}" class="login">LOGIN</a></li>
+        </ul>
+
+    </div>
+
+</div>
+
+<div class="line"></div>
+<div class="viga-regular">Welcome to Scope India Login Page</div> 
 
 <style>
-
+/* LOGIN WRAPPER */
 .login-wrapper {
-    min-height: calc(100vh - 100px); /* no scroll */
+    min-height: calc(100vh - 100px);
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
-}
-
-/* CONTAINER */
-.login-container {
-    width: 90%;
-    max-width: 600px;
-}
-
-/* BOX */
-.login-box {
-    background-color: white;
-    padding: 50px;
-    border-radius: 20px;
-    color: black;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-    text-align: center;
-}
-
-.login-box h2 {
-    margin-bottom: 10px;
-    font-size: 28px;
-}
-
-.login-box p {
-    margin-bottom: 30px;
-}
-
-/* INPUT */
-.input-box {
     position: relative;
-    margin-bottom: 25px;
+    overflow: hidden;
+
+    /* MOVING BACKGROUND */
+    background: linear-gradient(
+        135deg,
+        #04145f,
+        #0a2472,
+        #1a4ba0,
+        #04145f
+    );
+    background-size: 400% 400%;
+    animation: bgMove 12s ease infinite;
 }
 
-.input-box input {
-    width: 100%;
-    padding: 14px;
-    border-radius: 10px;
-    border: none;
-    background: lightyellow;
+/* BACKGROUND ANIMATION */
+@keyframes bgMove {
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
 }
 
-.input-box label {
-    position: absolute;
-    left: 14px;
-    top: 14px;
-    transition: 0.3s;
+/* GLOWING CIRCLES OUTSIDE LOGIN BOX */
+.login-wrapper::before,
+.login-wrapper::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(40px);
+    animation: floatGlow 8s ease-in-out infinite;
 }
 
+/* TOP LEFT GLOW */
+.login-wrapper::before{
+    width:300px;
+    height:300px;
+    background:rgba(255,215,0,0.25);
+    top:-80px;
+    left:-80px;
+}
+
+/* BOTTOM RIGHT GLOW */
+.login-wrapper::after{
+    width:350px;
+    height:350px;
+    background:rgba(0,191,255,0.25);
+    bottom:-100px;
+    right:-100px;
+    animation-delay:2s;
+}
+
+/* FLOATING GLOW ANIMATION */
+@keyframes floatGlow{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-40px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* LOGIN CONTAINER */
+.login-container{
+    width:90%;
+    max-width:550px;
+    position:relative;
+    z-index:10;
+}
+
+/* LOGIN BOX (STATIC - NO ANIMATION) */
+.login-box{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:30px;
+
+    padding:50px;
+    text-align:center;
+    color:white;
+
+    box-shadow:0 15px 50px rgba(0,0,0,0.4);
+
+    position:relative;
+    overflow:hidden;
+}
+
+/* HEADING */
+.login-box h2{
+    font-size:32px;
+    margin-bottom:10px;
+    color:white;
+    margin-left:25px
+}
+
+.login-box p{
+    margin-bottom:30px;
+    color:#ddd;
+}
+
+/* INPUT BOX */
+.input-box{
+    position:relative;
+    margin-bottom:25px;
+}
+
+/* INPUT FIELD */
+.input-box input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+/* PLACEHOLDER */
+.input-box input::placeholder{
+    color:#ddd;
+}
+
+/* LABEL */
+.input-box label{
+    position:absolute;
+    left:15px;
+    top:16px;
+    color:#ddd;
+    transition:0.3s;
+}
+
+/* FLOATING LABEL */
 .input-box input:focus + label,
-.input-box input:valid + label {
-    top: -10px;
-    font-size: 12px;
-    background: lightskyblue;
-    padding: 2px 5px;
+.input-box input:valid + label{
+    top:-10px;
+    left:10px;
+
+    background:gold;
+    color:black;
+
+    font-size:12px;
+    padding:3px 8px;
+    border-radius:5px;
 }
 
 /* OPTIONS */
-.options {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 20px;
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    color:white;
+    font-size:14px;
+}
+
+/* REMEMBER ME */
+.options label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+/* FORGOT PASSWORD */
+.options a{
+    color:#ffd700;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.options a:hover{
+    color:white;
 }
 
 /* BUTTON */
-button {
-    width: 100%;
-    padding: 14px;
-    background: gold;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+
+    background:linear-gradient(
+        45deg,
+        gold,
+        orange
+    );
+
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
 }
 
-button:hover {
-    background: orange;
+/* BUTTON HOVER */
+button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px gold;
 }
 
+/* REGISTER TEXT */
+.login-box p a{
+    color:gold;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.login-box p a:hover{
+    color:white;
+}
 </style>
 
 <div class="login-wrapper">
@@ -125,7 +326,7 @@ button:hover {
 
                 <button type="submit">Login</button>
 
-                <p style="margin-top:15px;">
+                <p style="margin-top:15px;" >
                     Don't have an account? <a href="#">Register</a>
                 </p>
 
@@ -134,6 +335,232 @@ button:hover {
         </div>
     </div>
 
+</div> {% endcomment %}
+
+
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Data Science, AI, Software, Networking, DevOps &amp; Cloud Courses</title>
+
+    <!-- Icon -->
+    <link rel="icon" href="{% static 'Images/title logo.png' %}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static '/css/style.css' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Viga&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<style>
+    .loginpage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#04145f;
+}
+
+
+.login-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:8px;
+}
+
+.login-box{
+    width:420px;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    border:3px solid gold;
+    box-shadow:0px 0px 20px rgba(0,0,0,0.3);
+}
+
+.login-box h1{
+    text-align:center;
+    color:#04145f;
+    margin-bottom:30px;
+    font-size:35px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#04145f;
+    font-weight:bold;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:2px solid #04145f;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    border-color:gold;
+    box-shadow:0px 0px 8px gold;
+}
+
+.remember-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+    color:#04145f;
+    font-weight:600;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    background:linear-gradient(135deg,#04145f,#0d2f9b);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:linear-gradient(135deg,gold,#f5c400);
+    color:#04145f;
+    transform:scale(1.02);
+}
+
+
+.extra-links{
+    margin-top:25px;
+    text-align:center;
+}
+
+.extra-links a{
+    text-decoration:none;
+    color:#04145f;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.extra-links a:hover{
+    color:goldenrod;
+}
+
+.extra-links p{
+    margin-top:6px;
+    color:#555;
+    font-size:14px;
+}
+</style>    
+
+ 	  <!-- Social Media -->
+ <div class="social-sidebar">
+
+    <a href="https://g.page/r/CXbW6SZGeJPfEAE">
+        <img src="{% static 'Images/gallery-scope-india.webp' %}" alt="location" title="Watch SCOPE INDIA through photos and videos!">
+    </a>
+
+    <a href="https://www.instagram.com/scopeindia/">
+        <img src="{% static 'Images/instagram-scope-india.png' %}" alt="instagram" title="Follow SCOPE INDIA for Instagram!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/callnow-scope-india.webp' %}" alt="call" title="Call SCOPE INDIA in just a Click!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/whatsapp-scope-india.webp' %}" alt="whatsapp" title="Talk to our student care team on Whatsapp!">
+    </a>
+
 </div>
 
-{% endblock %}
+<!-- NAVBAR -->
+<div class="main"  style="background-image: url('{% static 'Images/scopeindia-bkg.png' %}');">
+
+    <div class="logo">
+        <img src="{% static 'Images/scopeindia-logo.webp' %}" alt="Scope India">
+    </div>
+
+    <div class="right-section">
+
+        <img class="rating" src="{% static 'Images/google-rating-scope-india.webp' %}" alt="Google Rating">
+
+        <ul class="menu">
+            <li><a href="{% url "home" %}" class ="active">HOME</a></li>
+            <li><a href="{% url 'course'%}">COURSES</a></li>
+            <li><a href="{% url "registration" %}" class= "registration">REGISTRATION</a></li>
+            <li><a href="{% url "about" %}">ABOUT US</a></li>
+            <li><a href="{% url "contact" %}">CONTACT US</a></li>
+            <li><a href="{% url "login" %}" class="login">LOGIN</a></li>
+        </ul>
+
+    </div>
+
+</div>
+
+<div class="line"></div>
+<div class="viga-regular">Welcome to Scope India Login Page</div> 
+
+
+<section class="loginpage">
+   <div class="login-container">
+      <div class="login-box">
+         <h1>Student Login</h1>
+
+         <form method="POST" action="{% url 'login_enter' %}">
+            {% csrf_token %}
+
+            <div class="input-group">
+               <label>Email</label>
+               <input type="email" placeholder="Enter your email" name="uname" required>
+            </div>
+
+            <div class="input-group">
+               <label>Password</label>
+               <input type="password" placeholder="Enter your password" name="pword" required>
+            </div>
+
+            <div class="remember-box">
+               <input type="checkbox" id="keep" name="keep">
+               <label for="keep">Keep me logged in</label>
+            </div>
+
+            <button type="submit" class="login-btn">
+               Login
+            </button>
+
+            <h3 style="color:red;">{{ error }}</h3>
+         </form>
+
+         <div class="extra-links">
+            <a href="{% url 'first' %}">First Time Login?</a>
+            <p>Generate temporary password via email</p>
+         </div>
+
+         <div class="extra-links">
+            <a href="{% url 'forgot' %}">Forgot Password?</a>
+            <p>Reset password using temporary password</p>
+         </div>
+
+      </div>
+   </div>
+</section>

@@ -1,5 +1,199 @@
-{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Data Science, AI, Software, Networking, DevOps &amp; Cloud Courses</title>
 
-{% block banner %}
-<div class="viga-regular">Nandhu</div>
-{% endblock %}
+    <!-- Icon -->
+    <link rel="icon" href="{% static 'Images/title logo.png' %}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Viga&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+
+  	  <!-- Social Media -->
+ <div class="social-sidebar">
+
+    <a href="https://g.page/r/CXbW6SZGeJPfEAE">
+        <img src="{% static 'Images/gallery-scope-india.webp' %}" alt="location" title="Watch SCOPE INDIA through photos and videos!">
+    </a>
+
+    <a href="https://www.instagram.com/scopeindia/">
+        <img src="{% static 'Images/instagram-scope-india.png' %}" alt="instagram" title="Follow SCOPE INDIA for Instagram!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/callnow-scope-india.webp' %}" alt="call" title="Call SCOPE INDIA in just a Click!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/whatsapp-scope-india.webp' %}" alt="whatsapp" title="Talk to our student care team on Whatsapp!">
+    </a>
+</div>
+
+
+    <!-- NAVBAR -->
+    <div class="main" style="background-image: url('{% static 'Images/scopeindia-bkg.png' %}');">
+
+        <div class="logo">
+            <img src="{% static 'Images/scopeindia-logo.webp' %}" alt="Scope India">
+        </div>
+
+        <div class="right-section">
+
+            <img class="rating" src="{% static 'Images/google-rating-scope-india.webp' %}" alt="Google Rating">
+
+            <ul class="menu">
+                <li>
+                    <a href="{% url 'home' %}" class="active">
+                        HOME
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'course' %}">
+                        COURSES
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'registration' %}" class="registration">
+                        REGISTRATION
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'about' %}">
+                        ABOUT US
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'contact' %}">
+                        CONTACT US
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'login' %}" class="login">
+                        LOGIN
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="viga-regular">
+        Courses at SCOPE INDIA
+    </div>
+
+    <div class="line1"></div>
+
+    <div class="heading">
+        Center for Software, Networking, & Cloud Education
+    </div>
+
+    <div class="sub_heading">
+        One of India's best Training destinations for Software,
+        Networking, DevOps and Cloud Computing courses with
+        18 years of Industrial experience. Over 1,000 students
+        find their dream careers each year, and we have assisted
+        more than 15,000 students so far.
+    </div>
+
+    <div class="line2"></div>
+
+    <div class="collab">
+        Get Globally Certified from SCOPE INDIA
+    </div>
+
+    <!-- COMPANY LOGOS -->
+    <section>
+
+        <img src="{% static 'Images/microsoft.png' %}" class="microsoft" alt="Microsoft">
+
+        <img src="{% static 'Images/ibm.png' %}" class="ibm" alt="IBM">
+
+        <img src="{% static 'Images/google.png' %}" class="google" alt="Google">
+
+        <img src="{% static 'Images/amazon.png' %}" class="amazon" alt="Amazon">
+
+        <img src="{% static 'Images/redhat.png' %}" class="redhat" alt="Redhat">
+
+        <img src="{% static 'Images/istqb.png' %}" class="istqb" alt="ISTQB">
+
+        <img src="{% static 'Images/cisco.png' %}" class="cisco" alt="Cisco">
+
+        <img src="{% static 'Images/github.png' %}" class="github" alt="Github">
+
+    </section>
+
+    <!-- COURSES -->
+    {% for course in courses %}
+
+    <div class="new-course-title">
+        <h3>{{ course.maincourse_name }}</h3>
+    </div>
+
+    <div class="new-course-container">
+
+        {% for sub in course.subcourse_set.all %}
+
+        <div class="new-course-card">
+            <a href="{% url 'coursedetail' sub.id %}">
+                <span>{{ sub.subcourse_name }}</span>
+                <span class="new-arrow">▶</span>
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endfor %}
+
+
+<footer id="footerindex">
+    <p>We are located at Technopark&nbsp;TVM | Thampanoor&nbsp;TVM | Kochi,&nbsp;Kerala | Nagercoil,&nbsp;Tamil&nbsp;Nadu</p>
+			<p><a href="tel:+919745936073" title="Call SCOPE INDIA Technopark, Trivandrum, Kerala 09745936073">9745936073&nbsp;(TPK)</a>
+				<a href="tel:+919745936073" title="Call SCOPE INDIA Trivandrum, Kerala 09745936073">9745936073&nbsp;(TVM)</a>
+				<a href="tel:+917592939481" title="Call SCOPE INDIA Kochi, Kerala 07592939481">7592939481&nbsp;(EKM)</a>
+				<a href="tel:+918075536185" title="Call SCOPE INDIA Nagercoil, Kerala 08075536185">8075536185&nbsp;(NGL)</a>
+				<a href="mailto:info@scopeindia.org?subject=I want to know more about courses" title="Email SCOPE INDIA">info@scopeindia.org</a>
+			</p>
+			<p class="footer_line">
+                All Rights Reserved 
+                <a href="https://www.suffixesolutions.com/" title="Suffix E Solutions, a trusted IT Partner, the parent company of SCOPE INDIA" target="_blank">
+                    SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED
+                </a>
+                &copy;&nbsp;2007-2025
+                <span>|</span>
+                <a href="privacy-policy.html" title="SCOPE INDIA Privacy Policy">
+                    Privacy Policy
+                </a>
+				<span>|</span>
+                <a href="blog.html" title="SCOPE INDIA Privacy Policy">
+                    Blog
+                </a>
+            </p>
+</footer>
+
+</body>
+</html>

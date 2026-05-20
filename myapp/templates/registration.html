@@ -4,24 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scope India</title>
+    <title>Learn Data Science, AI, Software, Networking, DevOps &amp; Cloud Courses</title>
 
     <!-- Icon -->
     <link rel="icon" href="{% static 'Images/title logo.png' %}">
 
     <!-- CSS -->
-    <link rel="stylesheet" href='{% static "/css/style.css" %}'> 
-    
+    <link rel="stylesheet" href="{% static '/css/style.css' %}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Viga&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 </head>
+
+ 	  <!-- Social Media -->
+ <div class="social-sidebar">
+
+    <a href="https://g.page/r/CXbW6SZGeJPfEAE">
+        <img src="{% static 'Images/gallery-scope-india.webp' %}" alt="location" title="Watch SCOPE INDIA through photos and videos!">
+    </a>
+
+    <a href="https://www.instagram.com/scopeindia/">
+        <img src="{% static 'Images/instagram-scope-india.png' %}" alt="instagram" title="Follow SCOPE INDIA for Instagram!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/callnow-scope-india.webp' %}" alt="call" title="Call SCOPE INDIA in just a Click!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/whatsapp-scope-india.webp' %}" alt="whatsapp" title="Talk to our student care team on Whatsapp!">
+    </a>
+
+</div>
+
+
 <!-- NAVBAR -->
-<div class="main"
- style="background-image: url('{% static 'Images/scopeindia-bkg.png' %}');">
+<div class="main"  style="background-image: url('{% static 'Images/scopeindia-bkg.png' %}');">
 
     <div class="logo">
         <img src="{% static 'Images/scopeindia-logo.webp' %}" alt="Scope India">
@@ -32,7 +54,7 @@
         <img class="rating" src="{% static 'Images/google-rating-scope-india.webp' %}" alt="Google Rating">
 
         <ul class="menu">
-            <li><a href="{% url "home" %}" class ="active">HERO</a></li>
+            <li><a href="{% url "home" %}" class ="active">HOME</a></li>
             <li><a href="{% url 'course'%}">COURSES</a></li>
             <li><a href="{% url "registration" %}" class= "registration">REGISTRATION</a></li>
             <li><a href="{% url "about" %}">ABOUT US</a></li>
@@ -40,9 +62,6 @@
             <li><a href="{% url "login" %}" class="login">LOGIN</a></li>
         </ul>
 
-    <div class ="name">
-        <label for="">Name: </label>
-        <input type="text" >
     </div>
 
 </div>
@@ -52,118 +71,194 @@
 <div class="line1"></div>
 <div class="heading">Center for Software, Networking, & Cloud Education</div>
 <div class="sub_heading">One of India's best Training destinations for Software, Networking, DevOps and Cloud Computing courses with 18 years of Industrial experience. Over 1,000 students find their dream careers each year, and we have assisted more than 15,000 students so far.</div>
-<div class="line2"></div>
-<body>
+{% comment %} <div class="line2"></div> {% endcomment %}
 
-<div class="form-container">
+<section >
+    <form method="POST" class="registrate">
+        {% csrf_token %}
+    <div class="regbox">
+        <label for="name">Full Name (required)</label>
+        <input type="text" name="name" id="name" required>
+    </div>
+    <div class="regbox">
+        <label for="date">Date of Birth (required)</label>
+        <input type="date" name="date" id="date">
+    </div>
+    <div class="regbox">
+        <label for="gender">Gender (required)</label>
+        <input type="radio" name="gender" id="male" value="Male"><label for="male">Male</label>
+        <input type="radio" name="gender" id="female" value="Female"><label for="female">Female</label>
+         <input type="radio" name="gender" id="other" value="other"><label for="other">Other</label>
+    </div>
+    <div class="regbox">
+        <label for="edu">Educational Qualification</label>
+        <input type="text" name="edu" id="edu">
+    </div>
+    <div class="regbox">
+        <label for="mob">Mobile Number (required)</label>
+        <input type="tel" name="mob" id="mob" required>
+    </div>
+    <div class="regbox">
+        <label for="email">Email (required)</label>
+        <input type="email" name="email" id="email" required>
+    </div>
+    <div class="regbox">
+        <label for="guard">Guardian's Name</label>
+        <input type="text" name="guard" id="guard">
+    </div>
+    <div class="regbox">
+        <label for="guardoccu">Guardian's Occupation</label>
+        <input type="text" name="guardoccu" id="guardoccu">
+    </div>
+    <div class="regbox">
+        <label for="guardmob">Guardian's Mobile</label>
+        <input type="tel" name="guardmob" id="guarmob">
+    </div>
+    <div class="regbox">
+        <label for="course">Choose your course (required)</label>
+        <select name="course" id="course" required>
+            <option value="">Choose your course!</option>
+            <optgroup label="Software Programming Courses">
+                <option value="php">PHP Fullstack</option>
+                <option value="python">Python Full Stack</option>
+                <option value="java">Java Full Stack</option>
+                 <option value="net">C#.NET Core 7 Full Stack</option>
+                <option value="mean">MEAN Full Stack</option>
+					   <option value="mern">MERN Full Stack</option>
+					   <option value="dsai">Data Science & AI (Python Guru)</option>
+                       <option value="ds">Data Science - Gen AI</option>
+					   <option value="pythonmaster">Python Mastery (Python/Django/MySQL)</option>
+					   <option value="flutter">Google Flutter Mobile App Development (iOS/Android)</option>
+					   <option value="ui">UI/UX Designing</option>
+					 </optgroup>
+					 <optgroup label="SEO/SEM/SMM/ Courses">
+					   <option value="seo">Digital Marketing Master Program</option>
+					</optgroup>
+						<optgroup label="Software Testing Courses">
+					   <option value="manual">Software Testing Advanced (Manual/Automation)</option>
+					   <option value="istqb">Software Testing Manual (ISTQB)</option>
+					   <option value="istqbexam">ISTQB Certification (EXAM Reg.)</option>
+					   <option value="jira">Selenium TestNG & Cucumber/Appium Mobile/QTP/Loadrunner/Jmeter/Jira</option>
+					   <option value="play">Playwright</option>
+					   </optgroup>
+					   <optgroup label="Computer Networking & Server Courses">
+					   <option value="ccna">Computer Networking (CCNA)</option>
+					   <option value="mcse">Server Admin (MCSE)</option>
+					   <option value="ehce">Server Admin (RHCE)</option>
+					   <option value="dualccna">Networking & Server Admin (CCNA/MCSE/Hardware)</option>
+					   <option value="dualrhce">Networking & Server Admin (CCNA/RHCE/Hardware)</option>
+					   <option value="tripleccna">Networking & Server Admin (CCNA/MCSE/RHCE/Hardware)</option>
+					   <option value="cctv">Security Surveillance & Networking Internship (CCNA/CCTV/Hardware)</option>
+					   </optgroup>
+					   <optgroup label="Cloud Computing Courses">
+					   <option value="ms">Cloud Admin (AWS/MS AZURE)</option>
+					   <option value="aws">Cloud & Networking Admin (CCNA/AWS/Hardware)</option>
+					   <option value="azure">Cloud & Networking Admin (CCNA/MS Azure/Hardware)</option>
+					   <option value="ccnaaws">Cloud & Networking Admin (CCNA/AWS)</option>
+					   <option value="ccnaazure">Cloud & Networking Admin (CCNA/MS Azure)</option>
+					   <option value="mcswaws">Cloud & Server Admin (MCSE/AWS/Hardware)</option>
+					   <option value="mcseazure">Cloud & Server Admin (MCSE/MS Azure/Hardware)</option>
+					   <option value="rhceaws">Cloud & Server Admin (RHCE/AWS/Hardware)</option>
+					   <option value="cloud">Cloud & Server Admin (RHCE/MS Azure/Hardware)</option>
+					   <option value="multi">Cloud, Networking, & Server Admin (CCNA/AWS/AZURE/MCSE/RHCE/Hardware)</option>
+					   <option value="devopai">DevOps Mastery (All together)</option>
+					   <option value="devop">DevOps - Selective</option>
+						</optgroup>
+						<optgroup label="Others">
+					   <option value="">Academic Project</option>
+						   <option value="office">MS Office (Word/Excel/Power Point/Outlook)</option>
+						   <option value="da">Data Analytics</option>
+						   <option value="excel">Advanced MS Excel</option>
+							<option value="gd">Graphic Designing (Photoshop)</option>
+						   <option value="photo">Graphic Designing (Photoshop/Illustrator)</option>
+					   <option value="0">None of the above, will discuss directly</option>
+					</optgroup>
+				</select>
+    </div>
+    <div class="regbox">
+        <label for="mode">Training Mode (required)</label>
+        <input type="radio" name="mode" id="online" value="online" required><label for="online">Live online</label>
+        <input type="radio" name="mode" id="offline" value="offline" required><label for="offline">Classroom</label>
+    </div>
+<div class="regbox location-group">
+    <label>SCOPE INDIA Location (required)</label>
 
-    <form class="form-grid">
+    <div class="row">
+        <input type="radio" name="place" id="techno" value="Technopark TVM">
+        <label for="techno">Technopark TVM</label>
 
-        <!-- Row 1 -->
-        <div class="form-box">
-            <label>Full Name (required)</label>
-            <input type="text">
-        </div>
+        <input type="radio" name="place" id="tvm" value='Thampanoor TVM'>
+        <label for="tvm">Thampanoor TVM</label>
+    </div>
 
-        <div class="form-box">
-            <label>Date of Birth (required)</label>
-            <input type="date">
-        </div>
+    <div class="row">
+        <input type="radio" name="place" id="kochi" value="kochi">
+        <label for="kochi">Kochi</label>
 
-        <div class="form-box">
-            <label>Gender (required)</label>
-            <div class="radio-group">
-                <label><input type="radio" name="gender"> Male</label>
-                <label><input type="radio" name="gender"> Female</label>
-                <label><input type="radio" name="gender"> Other</label>
-            </div>
-        </div>
+        <input type="radio" name="place" id="nagar" value="Nagercoil">
+        <label for="nagar">Nagercoil</label>
 
-        <!-- Row 2 -->
-        <div class="form-box">
-            <label>Educational Qualification</label>
-            <input type="text">
-        </div>
-
-        <div class="form-box">
-            <label>Mobile Number (required)</label>
-            <input type="text">
-        </div>
-
-        <div class="form-box">
-            <label>Email (required)</label>
-            <input type="email">
-        </div>
-
-        <!-- Row 3 -->
-        <div class="form-box">
-            <label>Guardian's Name</label>
-            <input type="text">
-        </div>
-
-        <div class="form-box">
-            <label>Guardian's Occupation</label>
-            <input type="text">
-        </div>
-
-        <div class="form-box">
-            <label>Guardian's Mobile</label>
-            <input type="text">
-        </div>
-
-        <!-- Row 4 -->
-        <div class="form-box">
-            <label>Choose your course (required)</label>
-            <select>
-                <option>Choose your course!</option>
-                <option>Python</option>
-                <option>Java</option>
-                <option>Data Science</option>
-            </select>
-        </div>
-
-        <div class="form-box">
-            <label>Training Mode (required)</label>
-            <div class="radio-group">
-                <label><input type="radio" name="mode"> Live online</label>
-                <label><input type="radio" name="mode"> Classroom</label>
-            </div>
-        </div>
-
-        <div class="form-box">
-            <label>SCOPE INDIA Location (required)</label>
-            <div class="radio-group column">
-                <label><input type="radio" name="loc"> Technopark TVM</label>
-                <label><input type="radio" name="loc"> Thampanoor TVM</label>
-                <label><input type="radio" name="loc"> Kochi</label>
-                <label><input type="radio" name="loc"> Nagercoil</label>
-                <label><input type="radio" name="loc"> Online</label>
-            </div>
-        </div>
-
-        <!-- Row 5 -->
-        <div class="form-box">
-            <label>Preferred Training Timings</label>
-            <div class="radio-group column">
-                <label><input type="checkbox"> 8am - 10am</label>
-                <label><input type="checkbox"> 10am - 1pm</label>
-                <label><input type="checkbox"> 2pm - 5pm</label>
-            </div>
-        </div>
-
-        <div class="form-box">
-            <label>Address</label>
-            <input type="text">
-        </div>
-
-        <div class="form-box">
-            <label>Country</label>
-            <input type="text">
-        </div>
-
-    </form>
-
+        <input type="radio" name="place" id="online" value='online'>
+        <label for="online">Online</label>
+    </div>
 </div>
+    <div class="regbox time-group">
+        <label for="time" >Preferred Training Timings (required)</label>
+        <input type="checkbox" name="time" id="one" value='Between 8am - 10am'><label for="one"> Between 8am - 10am</label><br>
+          <input type="checkbox" name="time" id="two" value='Between 9am - 1pm'> <label for="two"> Between 9am - 1pm</label><br>
+            <input type="checkbox" name="time" id="three" value='Between 1pm - 6pm'><label for="three"> Between 1pm - 6pm</label><br>
+              <input type="checkbox" name="time" id="four" value='Between 6pm - 10p'><label for="four"> Between 6pm - 10pm</label>
+    </div>
+    <div class="regbox">
+        <label for="add">Address</label>
+        <input type="text" name="add" id="add">
+    </div>
+    <div class="regbox">
+        <label for="country">Country</label>
+        <input type="text" name="country" id="country">
+    </div>
+       <div class="regbox">
+        <label for="state">State</label>
+        <input type="text" name="state" id="state">
+    </div>
+       <div class="regbox">
+        <label for="city">City</label>
+        <input type="text" name="city" id="city">
+    </div>
+       <div class="regbox">
+        <label for="post">PIN/Zip Code</label>
+        <input type="text" name="post" id="post">
+    </div>
+    <div class="btncont">
+        <input type="submit" value="Complete Rgistration >>">
+    </div>
+    </form>
+</section>
+
+<footer id="footerindex">
+    <p>We are located at Technopark&nbsp;TVM | Thampanoor&nbsp;TVM | Kochi,&nbsp;Kerala | Nagercoil,&nbsp;Tamil&nbsp;Nadu</p>
+			<p><a href="tel:+919745936073" title="Call SCOPE INDIA Technopark, Trivandrum, Kerala 09745936073">9745936073&nbsp;(TPK)</a>
+				<a href="tel:+919745936073" title="Call SCOPE INDIA Trivandrum, Kerala 09745936073">9745936073&nbsp;(TVM)</a>
+				<a href="tel:+917592939481" title="Call SCOPE INDIA Kochi, Kerala 07592939481">7592939481&nbsp;(EKM)</a>
+				<a href="tel:+918075536185" title="Call SCOPE INDIA Nagercoil, Kerala 08075536185">8075536185&nbsp;(NGL)</a>
+				<a href="mailto:info@scopeindia.org?subject=I want to know more about courses" title="Email SCOPE INDIA">info@scopeindia.org</a>
+			</p>
+			<p class="footer_line">
+                All Rights Reserved 
+                <a href="https://www.suffixesolutions.com/" title="Suffix E Solutions, a trusted IT Partner, the parent company of SCOPE INDIA" target="_blank">
+                    SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED
+                </a>
+                &copy;&nbsp;2007-2025
+                <span>|</span>
+                <a href="privacy-policy.html" title="SCOPE INDIA Privacy Policy">
+                    Privacy Policy
+                </a>
+				<span>|</span>
+                <a href="blog.html" title="SCOPE INDIA Privacy Policy">
+                    Blog
+                </a>
+            </p>
+</footer>
 
 </body>
 </html>

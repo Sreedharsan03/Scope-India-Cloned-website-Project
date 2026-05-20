@@ -1,12 +1,352 @@
-{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Learn Data Science, AI, Software, Networking, DevOps &amp; Cloud Courses</title>
 
-{% block title %}
+    <!-- Icon -->
+    <link rel="icon" href="{% static 'Images/title logo.png' %}">
 
-{% endblock %}
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static '/css/style.css' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Viga&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+ 	  <!-- Social Media -->
+ <div class="social-sidebar">
+
+    <a href="https://g.page/r/CXbW6SZGeJPfEAE">
+        <img src="{% static 'Images/gallery-scope-india.webp' %}" alt="location" title="Watch SCOPE INDIA through photos and videos!">
+    </a>
+
+    <a href="https://www.instagram.com/scopeindia/">
+        <img src="{% static 'Images/instagram-scope-india.png' %}" alt="instagram" title="Follow SCOPE INDIA for Instagram!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/callnow-scope-india.webp' %}" alt="call" title="Call SCOPE INDIA in just a Click!">
+    </a>
+
+    <a href="tel:+919745936073">
+        <img src="{% static 'Images/whatsapp-scope-india.webp' %}" alt="whatsapp" title="Talk to our student care team on Whatsapp!">
+    </a>
+</div>
+
+<!-- NAVBAR -->
+<div class="main"  style="background-image: url('{% static 'Images/scopeindia-bkg.png' %}');">
+
+    <div class="logo">
+        <img src="{% static 'Images/scopeindia-logo.webp' %}" alt="Scope India">
+    </div>
+
+    <div class="right-section">
+
+        <img class="rating" src="{% static 'Images/google-rating-scope-india.webp' %}" alt="Google Rating">
+
+        <ul class="menu">
+            <li><a href="{% url "home" %}" class ="active">HOME</a></li>
+            <li><a href="{% url 'course'%}">COURSES</a></li>
+            <li><a href="{% url "registration" %}" class= "registration">REGISTRATION</a></li>
+            <li><a href="{% url "about" %}">ABOUT US</a></li>
+            <li><a href="{% url "contact" %}">CONTACT US</a></li>
+            <li><a href="{% url "login" %}" class="login">LOGIN</a></li>
+        </ul>
+
+    </div>
+
+</div>
+
+<div class="line"></div>
+<div class="viga-regular">Know About SCOPE INDIA</div> 
 
 
-{% block content %}
+<div class="line1"></div>
+{% comment %} <div class="line2"></div> {% endcomment %}
+<div class="collab">Get Globally Certified from SCOPE INDIA</div> 
 
 
+<!-- COMPANY LOGOS -->
+<section>
 
-{% endblock %}
+<img src="{% static 'Images/microsoft.png' %}" class="microsoft" alt="">
+<img src="{% static 'Images/ibm.png' %}" class="ibm" alt="">
+<img src="{% static 'Images/google.png' %}" class="google" alt="">
+<img src="{% static 'Images/amazon.png' %}" class="amazon" alt="">
+<img src="{% static 'Images/redhat.png' %}" class="redhat" alt="">
+<img src="{% static 'Images/istqb.png' %}" class="istqb" alt="">
+<img src="{% static 'Images/cisco.png' %}" class="cisco" alt="">
+<img src="{% static 'Images/github.png' %}" class="github" alt="">
+
+</section>
+<section id="section_text_content">
+			<div>
+				<h2>
+					SCOPE INDIA, your career partner!
+				</h2>
+				<h3>
+					One of India's best Training destinations for Software, Networking, DevOps and Cloud Computing courses with 18 years of Industrial experience. Over 1,000 students find their dream careers each year, and we have assisted more than 15,000 students so far.
+				</h3>
+				<p>
+					Software, Networking, and Cloud Professional Education Centre in Kerala and Tamil Nadu from 
+					<strong>
+						Suffix E Solutions
+					</strong>
+					with WORKING PROFESSIONALS oriented on-the-job TRAINING model. SCOPE INDIA provides courses for 
+					<strong>
+						Software Programming
+					</strong>
+					in Python (Data Science | Artificial Intelligence | Machine Learning | Deep Learning, Data Analytics), Java, PHP, .Net, MERN,
+					<strong>
+						Software Testing
+					</strong>
+					Manual and Automation,
+					<strong>
+						Cloud Computing
+					</strong>
+					(AWS | Azure),
+					<strong>
+						Server Administration
+					</strong>
+					(MicroSoft MCSE | Linux RHCE), Networking (CCNA),
+					<strong>
+						DevOps, Mobile App Development
+					</strong>
+					in Flutter, and
+					<strong>
+						Digital Marketing.
+					</strong>
+					A Training with a 100% Trusted Job-Based Internship Model. SCOPE INDIA has a Strong Placement Cell that provides jobs to thousands of students annually. We assure you, you won't regret it after training from SCOPE INDIA!
+				</p>
+				<p>This is how SCOPE INDIA can support both newbies and those experienced in the industry to upgrade their skills.</p>
+			</div>
+			<div class="icon_image">
+				<!-- <img src="images/scope-india-iso-certified.png" alt="scope-india-iso-certified-image" width="500px" /> -->
+				<a href="scope-india-reviews.html">
+				<img src="{% static 'Images/5star.webp' %}" alt="google 5 star">
+				</a>
+				 <h4>Google 4.9 * Rated Institute</h4>
+			</div>
+		</section>
+
+
+<section>
+    <div class="section_story_container">
+        <h2>Our Story</h2>
+        <div class="blue_line"></div>
+
+        <div class="story_content">
+
+            <!-- LEFT CONTENT -->
+            <div class="story_content_left">
+
+                <div>
+                    <h3>Founded in 2007</h3>
+
+                    <p>
+                        With over two decades of experience creating extensive internet systems, Suffix E Solutions is a top provider of networking and software services. By concentrating on our clients' primary needs, we provide dependable and useful solutions that are suited to their specifications. From documentation and framework design to coding, testing, and continuing maintenance, we have experience with every stage of the development lifecycle. Our knowledgeable engineers, who have 18 years of experience in a variety of fields, offer detailed direction at every stage of the development process. Our vast knowledge base enables us to provide our clients with accurate and efficient solutions.
+                    </p>
+
+                    <img src="{% static 'images/scope-india-iso-certified.webp' %}"
+                        alt="scope-india-iso-certified-image"
+                        width="100%">
+                </div>
+
+                <div>
+                    <h3>Evolution</h3>
+
+                    <p>
+                    SCOPE INDIA was launched in 2015 by Suffix E Solutions to address the growing demand for industry-relevant IT training under proficient working professionals. What began as a mission to bridge the gap between education and employment has grown into one of the most recognized names in tech education.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Growth</h3>
+
+                    <p>
+                      SCOPE INDIA began its journey in Trivandrum in 2015 and has steadily grown into a multi-location training powerhouse. In 2019, we expanded to Kochi to support more aspiring professionals. In 2021, the Nagercoil branch was proudly launched, and in 2023, we launched our Technopark branch - bringing our high-quality training even closer to the heart of Kerala's IT hub. Each branch reflects our commitment to making world-class IT education accessible to more people.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- RIGHT CONTENT -->
+            <div class="story_content_right">
+
+                <img src="{% static 'images/team-animation.gif' %}"
+                    alt="scope-india-team-animation"
+                    width="100%">
+
+                <div class="parent_div">
+
+                    <div class="story_contend_right_background"></div>
+
+                    <div class="details">
+
+    <!-- Students Placed -->
+    <div class="iconbox">
+        <div class="svg_div">
+            <svg fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"></path>
+
+                <path d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466z"></path>
+            </svg>
+        </div>
+
+        <div>
+            <h4>15000+</h4>
+            <p>Students are Placed</p>
+        </div>
+    </div>
+
+
+    <!-- Partner Companies -->
+    <div class="iconbox">
+        <div class="svg_div">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5">
+                </path>
+            </svg>
+        </div>
+
+        <div>
+            <h4>500+</h4>
+            <p>Partner Companies</p>
+        </div>
+    </div>
+
+
+    <!-- Placement Assistance -->
+    <div class="iconbox">
+        <div class="svg_div">
+            <svg fill="currentColor"
+                class="bi bi-person-check-fill"
+                viewBox="0 0 16 16">
+
+                <path fill-rule="evenodd"
+                    d="M15.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L12.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0">
+                </path>
+
+                <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6">
+                </path>
+            </svg>
+        </div>
+
+        <div>
+            <h4>100%</h4>
+            <p>Placement Assistance</p>
+        </div>
+    </div>
+
+</div>
+
+
+                </div>
+
+                <div class="presentDayImpact">
+                    <h3>Present Day Impact</h3>
+
+                    <p>
+                        SCOPE INDIA has helped 15,000+ students build successful careers in IT. From fresh graduates to working professionals, our alumni are now placed in reputed companies across India and abroad, thanks to our dedicated placement support and industry-driven training. The team adopts all contemporary technologies from time to time, including Data Science, Artificial Intelligence, Cloud Computing, DevOps, etc.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="section_mission_vision">
+<div class="parent">
+<h2>Our Mission & Vision</h2>
+<div class="main_div">
+<!-- LEFT BOX -->
+<div class="left_content">
+<div class="content">
+<div class="svg_div" style="background-color:hsl(49, 100%, 50%)">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M13 10V3L4 14h7v7l9-11h-7z"/>
+</svg>
+</div>
+<h4>Our Mission</h4>
+<p>
+SCOPE INDIA seeks to close the knowledge gap between education and employment by offering interactive, industry-focused IT training led by proficient working professionals and aligned with the latest trends and technologies. Our objective is to provide people with the technical expertise and confidence they need to build fulfilling careers.
+</p>
+<ul>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Industry-aligned curriculum</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Practical skill development</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Career-focused training</li>
+</ul>
+</div>
+</div>
+<!-- RIGHT BOX -->
+<div class="right_content">
+<div class="content">
+<div class="svg_div" style="background-color:hsl(49, 100%, 50%)">
+<svg fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round"
+d="M17 20h5v-2a3 3 0 00-5.356-1.857
+M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857
+M7 20H2v-2a3 3 0 015.356-1.857
+M7 20v-2c0-.656.126-1.283.356-1.857
+m0 0a5.002 5.002 0 019.288 0
+M15 7a3 3 0 11-6 0
+3 3 0 016 0z"/>
+</svg>
+</div>
+<div class="new">
+<h4>Our Vision</h4>
+<p>
+We aspire to become the most respected and forward-thinking training organization in India and beyond by shaping the future of IT education via innovation, integrity, and strong industry ties. We intend to expand globally.
+</p>
+<ul>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Global recognition</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Innovation leadership</li>
+<li><i class="fa-solid fa-check" style="color: gold;"></i>Technology excellence</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+
+<footer id="footerindex">
+    <p>We are located at Technopark&nbsp;TVM | Thampanoor&nbsp;TVM | Kochi,&nbsp;Kerala | Nagercoil,&nbsp;Tamil&nbsp;Nadu</p>
+			<p><a href="tel:+919745936073" title="Call SCOPE INDIA Technopark, Trivandrum, Kerala 09745936073">9745936073&nbsp;(TPK)</a>
+				<a href="tel:+919745936073" title="Call SCOPE INDIA Trivandrum, Kerala 09745936073">9745936073&nbsp;(TVM)</a>
+				<a href="tel:+917592939481" title="Call SCOPE INDIA Kochi, Kerala 07592939481">7592939481&nbsp;(EKM)</a>
+				<a href="tel:+918075536185" title="Call SCOPE INDIA Nagercoil, Kerala 08075536185">8075536185&nbsp;(NGL)</a>
+				<a href="mailto:info@scopeindia.org?subject=I want to know more about courses" title="Email SCOPE INDIA">info@scopeindia.org</a>
+			</p>
+			<p class="footer_line">
+                All Rights Reserved 
+                <a href="https://www.suffixesolutions.com/" title="Suffix E Solutions, a trusted IT Partner, the parent company of SCOPE INDIA" target="_blank">
+                    SCOPE INDIA & SUFFIX E SOLUTIONS PRIVATE LIMITED
+                </a>
+                &copy;&nbsp;2007-2025
+                <span>|</span>
+                <a href="privacy-policy.html" title="SCOPE INDIA Privacy Policy">
+                    Privacy Policy
+                </a>
+				<span>|</span>
+                <a href="blog.html" title="SCOPE INDIA Privacy Policy">
+                    Blog
+                </a>
+            </p>
+</footer>
+
+</body>
+</html>
+
+
