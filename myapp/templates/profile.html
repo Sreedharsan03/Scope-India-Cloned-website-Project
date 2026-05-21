@@ -1,92 +1,333 @@
-{% extends "dashboardbase.html" %}
-{% block content %}
-<div class="profile-card">
-    <h1>Personal Details</h1>
-   <div class="profile-details">
-    <div class="detail-row">
-        <div class="label">Name</div>
-        <div class="value">{{student.student_id.fullname}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Gender</div>
-        <div class="value">{{student.student_id.gender}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Educational Qualification</div>
-        <div class="value">{{student.student_id.eduqual}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Mobile Number</div>
-        <div class="value">{{student.student_id.mobile}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Email</div>
-        <div class="value">{{student.student_id.email}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">DOB</div>
-        <div class="value">{{student.student_id.dob}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Guardian</div>
-        <div class="value">{{student.student_id.guardname}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Place</div>
-        <div class="value">{{student.student_id.city}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Country</div>
-        <div class="value">{{student.student_id.country}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Contact</div>
-        <div class="value">{{student.student_id.mobile}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">State</div>
-        <div class="value">{{student.student_id.state}}</div>
-    </div>
-    <div class="detail-row">
-        <div class="label">Pincode</div>
-        <div class="value">{{student.student_id.pin}}</div>
-    </div>
-</div>
-<style>
-.profile-card{
-    width:900px;
-    background:aqua;
-    padding:35px;
-    border-radius:20px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
-}
-.profile-card h1{
-    color:#0b1f8a;
-    margin-bottom:30px;
-}
-.profile-details{
-    width:100%;
-}
-.detail-row{
-    display:flex;
-    margin-bottom:18px;
-    font-size:18px;
-}
-.label{
-    width:260px;
-    font-weight:bold;
-    color:#0b1f8a;
-    position:relative;
-}
-.label::after{
-    content:":";
-    position:absolute;
-    right:20px;
-}
-.value{
-    flex:1;
-    color:#222;
-}
-</style>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% endblock %}
+<title>Profile</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+body::before{
+    content:'';
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:#2563eb;
+    border-radius:50%;
+    top:-100px;
+    left:-100px;
+    filter:blur(120px);
+    opacity:.25;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:#7c3aed;
+    border-radius:50%;
+    bottom:-100px;
+    right:-100px;
+    filter:blur(120px);
+    opacity:.25;
+}
+
+/* LAYOUT */
+.wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:270px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border-right:1px solid rgba(255,255,255,.08);
+    padding:30px 20px;
+    position:fixed;
+    height:100vh;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.logo h2{
+    color:white;
+    font-size:30px;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:16px 18px;
+    border-radius:18px;
+    margin-bottom:14px;
+    transition:.3s;
+    font-size:16px;
+}
+
+.sidebar a:hover{
+    background:rgba(59,130,246,.2);
+    color:white;
+    transform:translateX(8px);
+}
+
+.sidebar a.active{
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    color:white;
+    box-shadow:0 8px 25px rgba(99,102,241,.35);
+}
+
+/* MAIN CONTENT */
+.main{
+    flex:1;
+    margin-left:270px;
+    padding:40px;
+}
+
+/* PROFILE HEADER */
+.profile-header{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border-radius:35px;
+    padding:35px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-bottom:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+}
+
+.avatar{
+    width:110px;
+    height:110px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+}
+
+.student-info h1{
+    color:white;
+    font-size:36px;
+}
+
+.student-info p{
+    color:#94a3b8;
+    margin-top:5px;
+}
+
+/* DETAILS GRID */
+.details-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+/* DETAIL CARD */
+.detail-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:25px;
+    transition:.3s;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.detail-card:hover{
+    transform:translateY(-8px);
+    border-color:#38bdf8;
+}
+
+.detail-card span{
+    color:#94a3b8;
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.detail-card h3{
+    color:white;
+    font-size:18px;
+    word-break:break-word;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .sidebar{
+        width:100%;
+        position:relative;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .profile-header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .details-section{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>Student <span>Profile</span></h2>
+        </div>
+
+        <a href="{% url 'dashboard' %}">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="{% url 'studcourse' %}">
+            <i class="fa-solid fa-book"></i>
+            Courses
+        </a>
+
+        <a href="{% url 'profile' %}" class="active">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+
+        <a href="{% url 'editprofile' %}">
+            <i class="fa-solid fa-user-pen"></i>
+            Edit Profile
+        </a>
+
+        <a href="{% url 'changepassword' %}">
+            <i class="fa-solid fa-key"></i>
+            Password
+        </a>
+
+        <a href="{% url 'logout' %}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="profile-header">
+            <div class="avatar">
+                {{ student.student_id.fullname|slice:":1" }}
+            </div>
+
+            <div class="student-info">
+                <h1>{{ student.student_id.fullname }}</h1>
+                <p>Student Profile Details</p>
+            </div>
+        </div>
+
+        <div class="details-section">
+
+            <div class="detail-card">
+                <span>Full Name</span>
+                <h3>{{ student.student_id.fullname }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>Gender</span>
+                <h3>{{ student.student_id.gender }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>Qualification</span>
+                <h3>{{ student.student_id.qualification}}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>Mobile Number</span>
+                <h3>{{ student.student_id.mobile }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>Email</span>
+                <h3>{{ student.student_id.email }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>DOB</span>
+                <h3>{{ student.student_id.dob }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>Guardian</span>
+                <h3>{{ student.student_id.guardname }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>City</span>
+                <h3>{{ student.student_id.city }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>State</span>
+                <h3>{{ student.student_id.state }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>Country</span>
+                <h3>{{ student.student_id.country }}</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

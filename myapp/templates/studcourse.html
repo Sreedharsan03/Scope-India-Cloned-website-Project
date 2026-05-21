@@ -1,166 +1,407 @@
-{% extends "dashboardbase.html" %}
-{% block content %}
-<div class="course-page">
-    <div class="course-title">
-        <h1>Courses</h1>
-    </div>
-    <div class="search-card">
-        <h2>Search Course</h2>
-        <form method="GET">
-            <input type="text" name="search"  placeholder="Search Sub Course">
-            <button type="submit">Search</button>
-        </form>
-        {% if search_course %}
-{% for i in search_course %}
-<div class="search-result">
-    <h3>
-        {{i.subcourse_name}}
-    </h3>
-    <p>
-        <span>Duration :</span>
-        {{i.Course_duration}}
-    </p>
-    <p>
-        <span>Next Batch :</span>
-        {{i.next_batch}}
-    </p>
-    <p>
-        <span>Class Timing :</span>
-        {{i.course_timing}}
-    </p>
-</div>
-{% endfor %}
-{% endif %}
-    </div>
-    <div class="registered-course">
-        <h2>Registered Course</h2>
-        <div class="course-box">
-            <p>
-                <span>Course Name :</span>
-                {{student.student_id.course}}
-            </p>
-            <p>
-                <span>Timing :</span>
-                {{student.student_id.timing}}
-            </p>
-            <p>
-                <span>Mode :</span>
-                {{student.student_id.train_mode}}
-            </p>
-            <p>
-                <span>Location :</span>
-                {{student.student_id.location}}
-            </p>
-        </div>
-    </div>
-</div>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Courses</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
 <style>
-.course-page{
-    width:100%;
-}
-.course-title{
-    background:#dbe8ff;
-    padding:25px 35px;
-    border-radius:15px;
-    margin-bottom:30px;
-}
-.course-title h1{
-    color:#0b1f8a;
-    font-size:38px;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
 }
 
-.search-card{
-    background:aqua;
-    padding:30px;
-    border-radius:20px;
-    margin-bottom:35px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+body{
+    background:#0f172a;
+    overflow-x:hidden;
 }
 
-.search-card h2{
-    color:#0b1f8a;
-    margin-bottom:20px;
-}
-
-
-.search-card form{
-    display:flex;
-    gap:15px;
-    margin-bottom:25px;
-}
-
-.search-card input{
+/* BACKGROUND */
+body::before{
+    content:'';
+    position:fixed;
     width:350px;
-    padding:14px;
-    border-radius:10px;
-    border:1px solid #ccc;
+    height:350px;
+    background:#2563eb;
+    border-radius:50%;
+    top:-100px;
+    left:-100px;
+    filter:blur(120px);
+    opacity:.25;
+    z-index:-1;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:#7c3aed;
+    border-radius:50%;
+    bottom:-100px;
+    right:-100px;
+    filter:blur(120px);
+    opacity:.25;
+    z-index:-1;
+}
+
+/* LAYOUT */
+.wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:270px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border-right:1px solid rgba(255,255,255,.08);
+    padding:30px 20px;
+    position:fixed;
+    height:100vh;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.logo h2{
+    color:white;
+    font-size:30px;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:16px 18px;
+    border-radius:18px;
+    margin-bottom:14px;
+    transition:.3s;
     font-size:16px;
 }
 
-.search-card button{
-    background:#0b1f8a;
+.sidebar a:hover{
+    background:rgba(59,130,246,.2);
     color:white;
-    border:none;
-    padding:14px 25px;
-    border-radius:10px;
-    cursor:pointer;
+    transform:translateX(8px);
 }
 
-.search-result{
-    width:650px;
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    border-left:5px solid #0b1f8a;
+.sidebar a.active{
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    color:white;
+    box-shadow:0 8px 25px rgba(99,102,241,.35);
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    margin-left:270px;
+    padding:40px;
+}
+
+/* PAGE TITLE */
+.page-title{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border-radius:35px;
+    padding:35px;
+    margin-bottom:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+}
+
+.page-title h1{
+    color:white;
+    font-size:38px;
+}
+
+.page-title p{
+    color:#94a3b8;
+    margin-top:10px;
+}
+
+/* GLASS CARD */
+.glass-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border-radius:35px;
+    padding:35px;
+    margin-bottom:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+}
+
+.glass-card h2{
+    color:white;
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+/* SEARCH FORM */
+.search-form{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.search-form input{
+    flex:1;
+    padding:18px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    border:1px solid rgba(255,255,255,.08);
+    font-size:16px;
+}
+
+.search-form input::placeholder{
+    color:#94a3b8;
+}
+
+.search-form button{
+    border:none;
+    padding:18px 30px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.search-form button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(99,102,241,.35);
+}
+
+/* COURSE GRID */
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+/* COURSE CARD */
+.course-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:25px;
+    padding:25px;
+    transition:.3s;
+}
+
+.course-card:hover{
+    transform:translateY(-8px);
+    border-color:#38bdf8;
+}
+
+.course-card h3{
+    color:white;
     margin-bottom:20px;
 }
 
-.search-result h3{
-    color:#0b1f8a;
-    margin-bottom:15px;
-
+.course-card p{
+    color:#cbd5e1;
+    margin-bottom:12px;
 }
 
-.search-result p{
-    margin-bottom:10px;
+.course-card span{
+    color:#38bdf8;
+    font-weight:600;
 }
 
-.search-result span{
-    font-weight:bold;
-    color:#0b1f8a;
-}
-
-.registered-course{
-    background:aqua;
+/* REGISTERED COURSE */
+.registered-box{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:25px;
     padding:30px;
-    border-radius:20px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.1);
 }
 
-.registered-course h2{
-    color:#0b1f8a;
-    margin-bottom:25px;
-}
-
-.course-box{
-    width:500px;
-    background:white;
-    padding:30px;
-    border-radius:20px;
-    border-left:6px solid #0b1f8a;
-}
-
-.course-box p{
+.registered-box p{
+    color:#cbd5e1;
     margin-bottom:18px;
     font-size:18px;
 }
 
-.course-box span{
-    color:#0b1f8a;
-    font-weight:bold;
-    width:150px;
-    display:inline-block;
+.registered-box span{
+    color:#38bdf8;
+    font-weight:600;
 }
-</style>
 
-{% endblock %}
+/* MOBILE */
+@media(max-width:768px){
+
+    .sidebar{
+        width:100%;
+        position:relative;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .search-form{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>Student <span>Profile</span></h2>
+        </div>
+
+        <a href="{% url 'dashboard' %}">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="{% url 'studcourse' %}" class="active">
+            <i class="fa-solid fa-book"></i>
+            Courses
+        </a>
+
+        <a href="{% url 'profile' %}">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+
+        <a href="{% url 'editprofile' %}">
+            <i class="fa-solid fa-user-pen"></i>
+            Edit Profile
+        </a>
+
+        <a href="{% url 'changepassword' %}">
+            <i class="fa-solid fa-key"></i>
+            Password
+        </a>
+
+        <a href="{% url 'logout' %}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="page-title">
+            <h1>Courses</h1>
+            <p>Manage and explore your courses</p>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="glass-card">
+
+            <h2>Search Course</h2>
+
+            <form method="GET" class="search-form">
+                <input type="text"
+                name="search"
+                placeholder="Search Sub Course">
+
+                <button type="submit">
+                    Search
+                </button>
+            </form>
+
+            {% if search_course %}
+            <div class="course-grid">
+
+                {% for i in search_course %}
+                <div class="course-card">
+
+                    <h3>{{ i.subcourse_name }}</h3>
+
+                    <p>
+                        <span>Duration :</span>
+                        {{ i.course_duration }}
+                    </p>
+
+                    <p>
+                        <span>Next Batch :</span>
+                        {{ i.next_batch }}
+                    </p>
+
+                    <p>
+                        <span>Class Timing :</span>
+                        {{ i.course_timing }}
+                    </p>
+
+                </div>
+                {% endfor %}
+
+            </div>
+            {% endif %}
+
+        </div>
+
+        <!-- REGISTERED COURSE -->
+        <div class="glass-card">
+
+            <h2>Registered Course</h2>
+
+            <div class="registered-box">
+
+                <p>
+                    <span>Course Name :</span>
+                    {{ student.student_id.course }}
+                </p>
+
+                <p>
+                    <span>Timing :</span>
+                    {{ student.student_id.timing }}
+                </p>
+
+                <p>
+                    <span>Mode :</span>
+                    {{ student.student_id.train_mode }}
+                </p>
+
+                <p>
+                    <span>Location :</span>
+                    {{ student.student_id.location }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
